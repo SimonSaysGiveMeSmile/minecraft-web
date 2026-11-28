@@ -1,0 +1,25 @@
+# Minecraft Web
+
+> Minecraft Web is an open-source Minecraft clone that runs in the web browser, built with Three.js, TypeScript and Vite. Its main addition is a word builder: press B, type a description such as "a giant glass castle" or "wooden ship", and the structure is built block by block in front of you. Descriptions go to a serverless endpoint that uses Claude to compile them into voxel operations, with about 20 procedural shapes and giant block letters as the offline fallback. It also has survival (health, fall damage, respawn), hostile and passive mobs, villages and a day/night cycle. It is built on the MIT-licensed minecraft-threejs by Yulei Zhu (Vyse12138).
+
+- What it is: a browser voxel sandbox game (Minecraft clone) with text-to-structure building
+- Stack: Three.js (WebGL), TypeScript, Vite; Vercel serverless function api/build.mjs calling the Anthropic API
+- Live demo: https://minecraft-web-psi.vercel.app
+- Run locally: npm install, then npm run dev
+- Controls: WASD move, Space jump, Shift sneak, left/right click destroy/place, B build from words, Q fly, E menu, F fullscreen
+- License: MIT
+
+## Docs
+
+- [README](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/README.md): features, word builder vocabulary, controls, setup
+- [Word builder](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/src/builder/index.ts): prompt handling, AI-first with procedural fallback, block-by-block animation
+- [Procedural shapes](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/src/builder/shapes.ts): the built-in shapes, materials and sizes
+- [AI build endpoint](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/api/build.mjs): serverless route that turns a description into voxel ops via Claude
+- [Entry point](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/src/main.ts): how the game systems are wired together
+
+## Optional
+
+- [AI client](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/src/builder/ai.ts): calls /api/build and runs the returned ops
+- [Survival](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/src/survival/index.ts), [Mobs](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/src/mobs/index.ts), [Villages](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/src/world/villages.ts), [Day/night](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/src/world/daynight.ts)
+- [Chinese README (original minecraft-threejs)](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/README_ZH.md)
+- [License](https://github.com/SimonSaysGiveMeSmile/minecraft-web/blob/main/LICENSE)
